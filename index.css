@@ -1,0 +1,542 @@
+body {
+    background-color: #f5f5f5;
+    font-family: "Courier New", Courier, monospace;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    font-size: 13px;
+}
+
+/* CRT Scanline Overlay */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.03) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.01), rgba(0, 255, 0, 0.005), rgba(0, 0, 255, 0.01));
+    background-size: 100% 3px, 2px 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+a {
+    color: #0000ee;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #ff0000;
+}
+
+.top-nav {
+    background-color: #e5e5e5;
+    border-bottom: 1px solid #ccc;
+    padding: 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.nav-links a {
+    color: #555;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.status-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-dot.connecting { background-color: #f0ad4e; }
+.status-dot.connected { background-color: #5cb85c; }
+.status-dot.error { background-color: #d9534f; }
+
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    min-height: 800px;
+}
+
+.sr-header {
+    display: flex;
+    align-items: center;
+    padding: 30px;
+    border-bottom: 2px solid #007a33; /* Silk Road Green */
+    background-image: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('https://cdn.dexscreener.com/cms/images/8HLGxaEdQowSDERh?width=1500&height=500&quality=95&format=auto');
+    background-size: cover;
+    background-position: center;
+}
+
+.logo-box {
+    background-color: #007a33;
+    padding: 15px 30px;
+    margin-right: 20px;
+}
+
+.logo-box h1 {
+    color: #fff;
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    font-family: 'JetBrains Mono', monospace;
+    text-shadow: 0 0 10px #007a33;
+    letter-spacing: 2px;
+}
+
+.camel-logo {
+    width: 60px;
+    height: 60px;
+    margin-right: 15px;
+    border: 2px solid #fff;
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+
+
+.header-info {
+    font-size: 14px;
+}
+
+.header-info strong {
+    font-size: 18px;
+    color: #444;
+}
+
+.market-ticker {
+    background-color: #222;
+    border: 1px solid #000;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.ticker-item {
+    font-size: 16px;
+    color: #ccc;
+}
+
+.ticker-value {
+    color: #007a33;
+    font-weight: bold;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.2em;
+    text-shadow: 0 0 4px rgba(0, 122, 51, 0.3);
+}
+
+/* Floor Comparison Card */
+.floor-compare-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+    padding: 16px 20px;
+    margin: 0 0 0 0;
+    gap: 10px;
+}
+
+.floor-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.floor-label {
+    font-size: 11px;
+    color: #777;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.floor-val {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.floor-sub {
+    font-size: 12px;
+    color: #888;
+    margin-top: 2px;
+}
+
+.floor-arrow {
+    font-size: 28px;
+    color: #bbb;
+    flex-shrink: 0;
+}
+
+.signal-premium { color: #d9534f; }   /* OS floor above implied = NFT premium */
+.signal-discount { color: #007a33; }  /* OS floor below implied = buy tokens instead */
+.signal-neutral  { color: #f0ad4e; }
+
+.layout {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+.sidebar {
+    width: 200px;
+    flex-shrink: 0;
+}
+
+.side-box {
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+}
+
+.side-box h3 {
+    background-color: #e5e5e5;
+    border-bottom: 1px solid #ccc;
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 14px;
+    color: #333;
+}
+
+.stats-list, .category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tab-menu li a {
+    display: block;
+    padding: 8px 10px;
+    color: #0000ee;
+    text-decoration: none;
+}
+
+.tab-menu li a:hover {
+    background-color: #eee;
+}
+
+.tab-menu li a.active-tab {
+    font-weight: bold;
+    color: #333;
+    background-color: #e5e5e5;
+    border-left: 3px solid #007a33;
+}
+
+/* Scarcity Score Card */
+.scarcity-score-card {
+    padding: 25px;
+    background: #fff;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+}
+
+.score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.score-title {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: #555;
+}
+
+.score-tag {
+    padding: 2px 8px;
+    background: #007a33;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.score-number {
+    font-size: 64px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    text-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.score-number small {
+    font-size: 20px;
+    color: #888;
+    margin-left: 4px;
+}
+
+.score-progress-container {
+    height: 12px;
+    background: #eee;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.score-progress-bar {
+    height: 100%;
+    background: linear-gradient(to right, #007a33, #00a86b);
+    transition: width 1s ease-in-out;
+}
+
+.score-footer {
+    font-size: 12px;
+    color: #999;
+    font-style: italic;
+}
+
+.stats-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #ccc;
+}
+
+.stat-number {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border: 1px solid #ddd;
+    background: #fff;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #777;
+    text-transform: uppercase;
+}
+
+.stat-val {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 5px;
+}
+
+.chart-container {
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.scarcity-item {
+    background-color: #fff8e1; /* slight yellow highlight */
+    color: #d9534f; /* red text for unmintable */
+}
+
+.content {
+    flex-grow: 1;
+}
+
+.content-box {
+    border: 1px solid #ccc;
+}
+
+.box-header {
+    background-color: #007a33;
+    color: #fff;
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.empty-state {
+    padding: 30px;
+    text-align: center;
+    color: #777;
+    font-style: italic;
+}
+
+.mints-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.mints-table th {
+    background-color: #eee;
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+    font-size: 12px;
+    color: #555;
+}
+
+.mints-table td {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.mints-table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.mints-table tr:hover {
+    background-color: #f0f0f0;
+}
+
+.type-mint {
+    color: #007a33;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 122, 51, 0.3);
+}
+
+.type-burn {
+    color: #d9534f;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+    .container {
+        border: none;
+    }
+
+    .sr-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .logo-box {
+        margin: 0 0 15px 0;
+    }
+
+    .market-ticker {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .layout {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .floor-compare-box {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .floor-arrow {
+        transform: rotate(90deg);
+    }
+
+    .stats-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .mints-table-container {
+        overflow-x: auto;
+    }
+
+    .mints-table {
+        min-width: 600px;
+    }
+
+    .score-number {
+        font-size: 48px;
+    }
+}
+
+#notification-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 10000;
+}
+
+.notification {
+    background: #000;
+    color: #fff;
+    border: 2px solid #007a33;
+    padding: 15px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    box-shadow: 0 0 20px rgba(0, 122, 51, 0.3);
+    min-width: 250px;
+    animation: slideIn 0.3s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.notification.burn {
+    border-color: #d9534f;
+    box-shadow: 0 0 20px rgba(217, 83, 79, 0.3);
+}
+
+.notification-header {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.notification-body {
+    line-height: 1.4;
+}
+
+.notification-id { color: #aaa; font-size: 11px; }
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.notification.fade-out {
+    animation: fadeOut 0.5s forwards;
+}
+
+@keyframes fadeOut {
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    font-size: 11px;
+    border-top: 1px solid #ccc;
+    margin-top: 40px;
+}

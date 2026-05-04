@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CamelCabal Terminal | DN404 Scarcity Tracker</title>
+    <meta name="description" content="Real-time DN404 mint tracker and scarcity dashboard for CamelCabal. Monitor supply absorption, floor comparisons, and live blockchain events.">
+    
+    <!-- Open Graph / Facebook / Discord -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://camelcabal.fun/">
+    <meta property="og:title" content="CamelCabal Terminal | DN404 Scarcity Tracker">
+    <meta property="og:description" content="Track the solidification of $CAMEL in real-time. Live mint events, scarcity scores, and market floor analysis.">
+    <meta property="og:image" content="https://cdn.dexscreener.com/cms/images/8HLGxaEdQowSDERh?width=1200&height=630&quality=95&format=auto">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://camelcabal.fun/">
+    <meta property="twitter:title" content="CamelCabal Terminal | DN404 Scarcity Tracker">
+    <meta property="twitter:description" content="Track the solidification of $CAMEL in real-time. Live mint events and scarcity scores.">
+    <meta property="twitter:image" content="https://cdn.dexscreener.com/cms/images/8HLGxaEdQowSDERh?width=1200&height=630&quality=95&format=auto">
+
+    <!-- Ethers.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <!-- Chart.js and DataLabels Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    
+    <!-- Google Fonts: JetBrains Mono for a clean Terminal Style -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="crt-overlay"></div>
+    <div class="top-nav">
+        <div class="nav-links">
+            <a href="#">messages</a> | 
+            <a href="#">orders</a> | 
+            <a href="#">account</a> | 
+            <a href="#">settings</a>
+        </div>
+        <div class="status-box">
+            Status: <span id="connection-status" class="status-dot connecting"></span>
+            <span id="status-text">Connecting...</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="sr-header">
+            <div class="logo-box">
+                <img src="https://cdn.dexscreener.com/cms/images/N2aO3mtwgNizPOOX?width=800&height=800&quality=95&format=auto" class="camel-logo" alt="CAMEL Logo">
+                <h1>CAMEL CABAL TERMINAL</h1>
+            </div>
+            <div class="header-info">
+                <strong>anonymous market</strong><br>
+                Contract: <a href="https://etherscan.io/address/0x000Caba1002917B27300d7b67Be2d1C51B93bF00" target="_blank" class="contract-link">0x000C...3bF00</a>
+            </div>
+        </header>
+
+        <div class="market-ticker">
+            <div class="ticker-item">Token Price: <span id="token-price" class="ticker-value">Loading...</span></div>
+            <div class="ticker-item">Implied NFT Value: <span id="implied-nft-price" class="ticker-value">Loading...</span></div>
+            <div class="ticker-item">Market Cap: <span id="market-cap" class="ticker-value">Loading...</span></div>
+            <div class="ticker-item">24h Vol: <span id="vol-24h" class="ticker-value">Loading...</span></div>
+        </div>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="side-box">
+                    <h3>Navigation</h3>
+                    <ul class="category-list tab-menu">
+                        <li><a href="#" id="tab-mints" class="active-tab">Live Tracker</a></li>
+                        <li><a href="#" id="tab-stats">Market Stats</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="content">
+                <!-- VIEW 1: MINTS TABLE -->
+                <div id="view-mints" class="content-box">
+                    <div class="box-header">Live Mints Tracker</div>
+                    
+                    <div id="empty-state" class="empty-state">
+                        <p>Waiting for new mint transactions...</p>
+                    </div>
+                    
+                    <div class="mints-table-container">
+                        <table class="mints-table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Item ID</th>
+                                    <th>Wallet</th>
+                                    <th>Transaction</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mints-body">
+                                <!-- Mint rows will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: MARKET STATS (GRAPH) -->
+                <div id="view-stats" class="content-box" style="display: none;">
+                    <div class="box-header">Market Statistics & Supply Overview</div>
+                    
+                    <!-- Scarcity Score Card -->
+                    <div class="scarcity-score-card">
+                        <div class="score-header">
+                            <span class="score-title">Global Scarcity Score</span>
+                            <span id="score-status" class="score-tag">INITIALIZING</span>
+                        </div>
+                        <div class="score-body">
+                            <div class="score-number">
+                                <span id="scarcity-score-val">--</span><small>%</small>
+                            </div>
+                            <div class="score-progress-container">
+                                <div id="score-fill" class="score-progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="score-footer">
+                            Based on Mint Absorption and NFT Price Premium
+                        </div>
+                    </div>
+
+                    <div class="stats-overview">
+                        <div class="stat-number">
+                            <span class="stat-label">Latest Block</span>
+                            <span class="stat-val" id="latest-block">---</span>
+                        </div>
+                        <div class="stat-number">
+                            <span class="stat-label">Mints Tracked</span>
+                            <span class="stat-val" id="total-mints">0</span>
+                        </div>
+                        <div class="stat-number">
+                            <span class="stat-label">Burns Tracked</span>
+                            <span class="stat-val" id="total-burns">0</span>
+                        </div>
+                        <div class="stat-number">
+                            <span class="stat-label">Current Supply</span>
+                            <span class="stat-val" id="current-supply">---</span>
+                        </div>
+                        <div class="stat-number scarcity-item">
+                            <span class="stat-label">Unmintable</span>
+                            <span class="stat-val" id="unmintable-nfts">---</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Floor Comparison Card -->
+                    <div class="floor-compare-box">
+                        <div class="floor-item">
+                            <span class="floor-label">OpenSea Floor</span>
+                            <span class="floor-val" id="os-floor-eth">Loading...</span>
+                            <span class="floor-sub" id="os-floor-usd">---</span>
+                        </div>
+                        <div class="floor-arrow" id="floor-arrow">&#8644;</div>
+                        <div class="floor-item">
+                            <span class="floor-label">Implied Token Floor</span>
+                            <span class="floor-val" id="implied-floor-eth">Loading...</span>
+                            <span class="floor-sub" id="implied-floor-usd">---</span>
+                        </div>
+                        <div class="floor-item">
+                            <span class="floor-label">Signal</span>
+                            <span class="floor-val" id="floor-signal-val">---</span>
+                            <span class="floor-sub" id="floor-signal-desc">---</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="scarcityChart"></canvas>
+                    </div>
+
+                    <div class="box-header" style="margin-top: 20px;">Daily Mint &amp; Burn Activity</div>
+                    <div class="chart-container" style="max-width: 100%; padding: 20px;">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>CamelCabal Terminal &copy; 2026 | Powered by ethers.js</p>
+    </div>
+
+    <div id="notification-container"></div>
+    <script src="app.js"></script>
+</body>
+</html>
